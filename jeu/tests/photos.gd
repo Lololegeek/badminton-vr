@@ -83,6 +83,53 @@ func _ready() -> void:
 			SynthHand.fill(h.pose, q, 0.0 if q == 0 else 1.0, 0.0 if q == 0 else 1.0)
 		await ticks(3)
 		await shot("mains")
+	if only == "prise":
+		Game.menu.close()
+		var a := Athlete.make(Game.root, Roster.LIST[2])
+		a.warp(Vector3(0, 0, 0.8), 0.0)
+		a.look = Vector3(0, 1.5, 6)
+		var c := Vector3(-0.35, 2.45, 1.1)
+		var list := [["attente", "", 9.0], ["haut_arme", "haut", -0.2], ["haut_impact", "haut", 0.0], ["droit_impact", "droit", 0.0], ["revers_impact", "revers", 0.0], ["service", "service", 0.0]]
+		for l in list:
+			a.swing.kind = l[1]
+			a.swing.contact = {"haut": Vector3(-0.3, 2.5, 1.02), "droit": Vector3(-0.78, 1.0, 1.22), "revers": Vector3(0.68, 1.1, 1.28), "service": Vector3(0.02, 0.92, 1.3)}.get(l[1], c)
+			a.swing.out = Vector3(0, 0.1, 1)
+			for i in 30:
+				a.swing.t = l[2]
+				a._pose(0.05)
+			a.set_process(false)
+			var h: Vector3 = a.racket.global_position
+			cam(Vector3(-0.9, 1.6, 4.0), Vector3(-0.1, 1.35, 0.8), 48)
+			await shot("a_%s_0" % l[0])
+			cam(h + Vector3(-0.1, 0.12, 0.62), h, 40)
+			await shot("a_%s_1" % l[0])
+			cam(h + Vector3(-0.6, 0.1, -0.1), h, 40)
+			await shot("a_%s_2" % l[0])
+			cam(h + Vector3(0.6, 0.1, 0.1), h, 40)
+			await shot("a_%s_3" % l[0])
+		# la main du joueur
+		a.visible = false
+		var me := Game.human
+		for q in 2:
+			var h := me.hands[q]
+			h.scripted = true
+			h.set_meta("essai", true)
+			h.pose.valid = true
+			h.pose.frame = Transform3D(Basis.from_euler(Vector3(0.3, 0, 0)), me.eye() + Vector3(-0.2 if q == 0 else 0.2, -0.22, -0.42))
+			SynthHand.fill(h.pose, q, 1.0, 1.0)
+		await ticks(3)
+		me.camera.current = true
+		me.camera.fov = 75
+		await shot("a_toi_0")
+		var g: Vector3 = me.racket.global_position
+		cam(g + Vector3(-0.35, 0.05, 0.1), g, 45)
+		await shot("a_toi_1")
+		cam(g + Vector3(0.35, 0.05, 0.1), g, 45)
+		await shot("a_toi_2")
+		cam(g + Vector3(0, 0.05, -0.36), g, 45)
+		await shot("a_toi_3")
+		get_tree().quit()
+		return
 	if want("salle"):
 		cam(Vector3(5.5, 4.5, 10.5), Vector3(0, 0.8, 0))
 		await shot("salle")

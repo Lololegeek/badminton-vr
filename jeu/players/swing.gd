@@ -46,8 +46,8 @@ func _keys() -> Dictionary:
 	var k := _scale()
 	match kind:
 		"haut":
-			var s := (Vector3(-0.22, 0.94, 0.12)).normalized()
-			return {"back": {"hand": Vector3(-0.32, 1.58, -0.14) * k, "q": _q(Vector3(0.12, -0.25, -0.95), Vector3(0.9, 0.1, 0.2)), "twist": -0.95, "bend": -0.18, "tilt": -0.1, "shrug": 0.35, "left": Vector3(0.22, 1.78, 0.42) * k, "elbow": Vector3(-0.9, 0.1, -0.35), "flip": 1.0},
+			var s := (Vector3(0.45, 0.88, 0.1)).normalized()
+			return {"back": {"hand": Vector3(-0.36, 1.7, -0.12) * k, "q": _q(Vector3(0.12, -0.25, -0.95), Vector3(0.9, 0.1, 0.2)), "twist": -0.95, "bend": -0.18, "tilt": -0.1, "shrug": 0.35, "left": Vector3(0.22, 1.78, 0.42) * k, "elbow": Vector3(-0.8, -0.45, -0.3), "flip": 1.0},
 				"hit": {"hand": c - s * Racket.HEAD, "q": _q(s, d), "twist": 0.22, "bend": 0.1, "tilt": 0.12, "shrug": 0.55, "left": Vector3(0.3, 1.2, 0.2) * k, "elbow": Vector3(-0.7, -0.1, -0.6), "flip": 1.0},
 				"after": {"hand": Vector3(0.12, 1.02, 0.55) * k, "q": _q(Vector3(0.45, -0.62, 0.55), Vector3(0.1, 0.6, 0.8)), "twist": 0.6, "bend": 0.3, "tilt": 0.05, "shrug": 0.05, "left": Vector3(0.36, 1.0, -0.05) * k, "elbow": Vector3(-0.8, -0.5, -0.2), "flip": 1.0}}
 		"revers":
@@ -56,9 +56,9 @@ func _keys() -> Dictionary:
 				"hit": {"hand": c - s * Racket.HEAD, "q": _q(s, -d), "twist": 0.2, "bend": 0.16, "tilt": 0.0, "shrug": 0.1, "left": Vector3(0.42, 1.0, -0.2) * k, "elbow": Vector3(-0.6, -0.2, 0.5), "flip": 1.0},
 				"after": {"hand": Vector3(-0.4, 1.42, 0.5) * k, "q": _q(Vector3(-0.3, 0.9, 0.35), Vector3(0.1, 0.25, -0.9)), "twist": -0.2, "bend": 0.05, "tilt": 0.0, "shrug": 0.15, "left": Vector3(0.42, 1.0, -0.1) * k, "elbow": Vector3(-0.8, -0.5, 0.2), "flip": 1.0}}
 		"service":
-			var s := (Vector3(0.45, -0.62, 0.5)).normalized()
-			return {"back": {"hand": Vector3(-0.06, 1.2, 0.26) * k, "q": _q(Vector3(0.5, -0.72, 0.1), Vector3(-0.1, -0.2, -1.0)), "twist": 0.12, "bend": 0.08, "tilt": 0.0, "shrug": 0.12, "left": to_left(c), "elbow": Vector3(-0.9, 0.15, 0.2), "flip": 1.0},
-				"hit": {"hand": c - s * Racket.HEAD, "q": _q(s, -d), "twist": 0.1, "bend": 0.08, "tilt": 0.0, "shrug": 0.12, "left": to_left(c), "elbow": Vector3(-0.9, 0.1, 0.2), "flip": 1.0},
+			var s := (Vector3(0.86, -0.32, 0.36)).normalized()
+			return {"back": {"hand": Vector3(-0.36, 1.06, 0.22) * k, "q": _q(Vector3(0.88, -0.34, 0.05), Vector3(-0.1, -0.2, -1.0)), "twist": 0.12, "bend": 0.08, "tilt": 0.0, "shrug": 0.12, "left": to_left(c), "elbow": Vector3(-0.5, 0.9, 0.0), "flip": 1.0},
+				"hit": {"hand": c - s * Racket.HEAD, "q": _q(s, -d), "twist": 0.1, "bend": 0.08, "tilt": 0.0, "shrug": 0.12, "left": to_left(c), "elbow": Vector3(-0.5, 0.9, 0.0), "flip": 1.0},
 				"after": {"hand": Vector3(-0.12, 1.2, 0.5) * k, "q": _q(Vector3(0.35, 0.2, 0.9), Vector3(0, 0.9, -0.3)), "twist": 0.0, "bend": 0.08, "tilt": 0.0, "shrug": 0.1, "left": Vector3(0.36, 1.06, 0.3) * k, "elbow": Vector3(-0.8, -0.3, 0.0), "flip": 1.0}}
 	# coup droit bas ou au filet
 	var s := (Vector3(-0.72, -0.34 if c.y < 1.0 else 0.4, 0.5)).normalized()

@@ -214,7 +214,7 @@ func _run(d: float, dt: float) -> void:
 func serve(right: bool, receiver_deep: bool) -> void:
 	serving = true
 	var sh := Game.shuttle
-	var hold := func() -> Vector3: return body.to_global(Vector3(0.02, 1.0, 0.52) * (body.hip / 0.93))
+	var hold := func() -> Vector3: return body.to_global(Vector3(0.02, 0.92, 0.5) * (body.hip / 0.93))
 	var long: bool = not doubles and (randf() < 0.45 or skill.gentil > 0.5) and not receiver_deep
 	var x := 1.0 if right else -1.0       # carré de droite du receveur
 	var w := Court.half_width(doubles)

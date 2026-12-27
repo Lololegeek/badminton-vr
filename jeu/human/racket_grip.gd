@@ -32,6 +32,8 @@ func advance(dt: float) -> void:
 		last = now
 		fresh = false
 	me.racket.global_transform = now
+	if me.racket.visible:
+		h.glove.hold(now)
 	# Vent dans les cordes.
 	var tip_v := (now * Vector3(0, Racket.HEAD, 0) - last * Vector3(0, Racket.HEAD, 0)).length() / dt
 	if tip_v > 9.0 and cool < -0.35:

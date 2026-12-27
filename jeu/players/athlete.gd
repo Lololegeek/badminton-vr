@@ -17,6 +17,7 @@ var hip := 0.9
 var body: Node3D
 var _chest := Vector3.ZERO     # lacet, tangage, roulis du buste
 var _head := Basis.IDENTITY
+var grip: GripPose
 var _fingers := false
 var t := randf() * 9.0
 
@@ -27,6 +28,7 @@ static func make(parent: Node3D, look_: Dictionary, with_racket := true) -> Athl
 	var sk: Skeleton3D = a.body.find_children("*", "Skeleton3D")[0]
 	a.map = SkeletonMap.new(sk)
 	a.hip = a.map.rest.pelvis.y
+	a.grip = GripPose.new(a.map, look_.corps)
 	Outfit.dress(sk, look_)
 	parent.add_child(a)
 	a.legs = Footwork.new(a)
@@ -83,30 +85,34 @@ func _turn_head(dt: float) -> void:
 	map.turn("head", _head)
 
 func _arms(pose: Dictionary) -> void:
-	# Bras droit : la raquette commande, la main suit, le coude s'adapte.
+	# Bras droit : la raquette commande, la main l'empoigne, le coude s'adapte.
 	var s: Vector3 = pose.shaft
 	var n: Vector3 = pose.face
-	var hand: Vector3 = pose.hand
+	var rb := Basis(s.cross(n).normalized(), s, n).orthonormalized()
+	var hb := rb * grip.racket.basis.inverse()
+	var wrist: Vector3 = pose.hand - hb * grip.racket.origin
 	var shoulder: Vector3 = map.joint("upperarm_r")
 	var length: float = (map.rest.lowerarm_r - map.rest.upperarm_r).length() + (map.rest.hand_r - map.rest.lowerarm_r).length()
-	var across: Vector3 = n.cross(s).normalized()
-	# poignée : le manche passe en travers de la paume
-	var fingers: Vector3 = (s * 0.62 + across * 0.78 * pose.flip).normalized()
-	var thumb: Vector3 = (s - fingers * s.dot(fingers)).normalized()
-	var wrist: Vector3 = hand - fingers * 0.085
 	var reach: Vector3 = wrist - shoulder
 	if reach.length() > length * 0.995:
 		wrist = shoulder + reach.normalized() * length * 0.995
 	map.limb("upperarm_r", "lowerarm_r", "hand_r", wrist, pose.elbow)
-	var hb := _hand_basis("r", fingers, thumb)
+	_twist("r", hb)
 	map.turn("hand_r", hb)
 	if racket:
-		var g: Vector3 = map.at.hand_r + fingers * 0.085
-		racket.transform = Transform3D(Basis(s.cross(n).normalized(), s, n).orthonormalized(), g)
+		racket.transform = Transform3D(rb, map.at.hand_r + hb * grip.racket.origin)
 	var l: Vector3 = pose.left
 	map.limb("upperarm_l", "lowerarm_l", "hand_l", l, Vector3(0.5, -0.7, -0.5))
 	var fore: Vector3 = (map.joint("hand_l") - map.at.lowerarm_l).normalized()
 	map.turn("hand_l", _hand_basis("l", (fore + pose.left_point * 0.5).normalized(), Vector3(-0.3, 0.75, 0.45)))
+
+# L'avant-bras accompagne la moitié de la rotation du poignet, sinon la peau se vrille.
+func _twist(s: String, hand: Basis) -> void:
+	var low: Basis = map.rot["lowerarm_" + s]
+	var axis: Vector3 = (map.joint("hand_" + s) - map.at["lowerarm_" + s]).normalized()
+	var q := (hand * low.inverse()).get_rotation_quaternion()
+	var a := wrapf(2.0 * atan2(Vector3(q.x, q.y, q.z).dot(axis), q.w), -PI, PI)
+	map.turn("lowerarm_" + s, Basis(axis, clampf(a * 0.55, -1.5, 1.5)) * low)
 
 func _hand_basis(s: String, fingers: Vector3, thumb: Vector3) -> Basis:
 	var rf: Vector3 = (map.rest["middle_01_" + s] - map.rest["hand_" + s]).normalized()
@@ -115,7 +121,8 @@ func _hand_basis(s: String, fingers: Vector3, thumb: Vector3) -> Basis:
 
 # Doigts refermés sur le manche à droite, main souple à gauche.
 func _curl_fingers() -> void:
-	for s in ["r", "l"]:
+	grip.apply()
+	for s in ["l"]:
 		var side: Vector3 = (map.rest["index_01_" + s] - map.rest["pinky_01_" + s]).normalized()
 		var f: Vector3 = (map.rest["middle_01_" + s] - map.rest["hand_" + s]).normalized()
 		var palm := side.cross(f) * (1.0 if s == "r" else -1.0)

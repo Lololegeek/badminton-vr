@@ -6,6 +6,7 @@ var s := "r"
 var map: SkeletonMap
 var body: Node3D
 var _fit: Basis
+var grip: GripPose
 
 func _init(side: int) -> void:
 	s = "l" if side == 0 else "r"
@@ -13,9 +14,16 @@ func _init(side: int) -> void:
 	body = load("res://humains/main_%s.glb" % s).instantiate()
 	add_child(body)
 	map = SkeletonMap.new(body.find_children("*", "Skeleton3D")[0])
+	grip = GripPose.new(map, "main_" + s)
 	for m in body.find_children("*", "MeshInstance3D"):
 		m.extra_cull_margin = 4.0
 	_fit = SkeletonMap.frame(map.rest["middle_01_" + s] - map.rest["hand_" + s], map.rest["index_01_" + s] - map.rest["pinky_01_" + s]).inverse()
+
+# La main empoigne la raquette, doigts fermés sur le manche.
+func hold(racket: Transform3D) -> void:
+	var b := racket.basis * grip.racket.basis.inverse()
+	global_transform = Transform3D(b, racket.origin - b * (grip.racket.origin + map.rest["hand_" + s]))
+	grip.apply()
 
 func show_pose(pose: HandPose) -> void:
 	var j := pose.joints
