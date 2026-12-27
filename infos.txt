@@ -1,0 +1,37 @@
+package: name='fr.lololegeek.pleinvolant' versionCode='2' versionName='1.1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+install-location:'auto'
+minSdkVersion:'29'
+targetSdkVersion:'34'
+uses-permission: name='com.oculus.permission.EYE_TRACKING'
+uses-permission: name='com.oculus.permission.HAND_TRACKING'
+uses-permission: name='org.khronos.openxr.permission.OPENXR'
+uses-permission: name='org.khronos.openxr.permission.OPENXR_SYSTEM'
+application-label:'Plein Volant'
+application-label-af:'Plein Volant'
+application-label-am:'Plein Volant'
+application-label-ar:'Plein Volant'
+application-label-as:'Plein Volant'
+application-label-az:'Plein Volant'
+application-label-be:'Plein Volant'
+application-label-bg:'Plein Volant'
+application-label-bn:'Plein Volant'
+application-label-bs:'Plein Volant'
+application-label-ca:'Plein Volant'
+application-label-cs:'Plein Volant'
+application-label-da:'Plein Volant'
+application-label-de:'Plein Volant'
+application-label-el:'Plein Volant'
+application-label-en:'Plein Volant'
+application-label-en-AU:'Plein Volant'
+application-label-en-CA:'Plein Volant'
+application-label-en-GB:'Plein Volant'
+application-label-en-IN:'Plein Volant'
+application-label-en-XC:'Plein Volant'
+application-label-es:'Plein Volant'
+  1374336  1981-01-01 01:01   lib/arm64-v8a/libc++_shared.so
+ 71114944  1981-01-01 01:01   lib/arm64-v8a/libgodot_android.so
+  2570488  1981-01-01 01:01   lib/arm64-v8a/libgodotopenxrvendors.so
+  1656736  1981-01-01 01:01   lib/arm64-v8a/libopenxr_loader.so
+    24415  1981-01-01 01:01   assets/.godot/exported/133200997/export-a9d757fdde490682a87dc1ad8c7d3357-openxr_action_map.res
+     1520  1981-01-01 01:01   assets/addons/godotopenxrvendors/plugin.gdextension
+      110  1981-01-01 01:01   assets/openxr_action_map.tres.remap
